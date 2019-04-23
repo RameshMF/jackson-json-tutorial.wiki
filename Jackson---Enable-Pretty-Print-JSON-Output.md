@@ -1,5 +1,24 @@
 In this tutorial, I show you how to use Jackson library to pretty print JSON Object and String in the console and JSP page.
 
+# Dependencies
+
+Let’s first add the following dependencies to the pom.xml:
+
+```xml
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.9.8</version>
+</dependency>
+```
+This dependency will also transitively add the following libraries to the classpath:
+
+* jackson-annotations-2.9.8.jar
+* jackson-core-2.9.8.jar
+* jackson-databind-2.9.8.jar
+
+Always use the latest versions on the Maven central repository for [Jackson databind.](https://search.maven.org/classic/#search%7Cgav%7C1%7Cg%3A%22com.fasterxml.jackson.core%22%20AND%20a%3A%22jackson-databind%22).
+
 I found two ways we can configure and enable pretty print JSON with ObjectMapper class.
 
 # 1. Using ObjectMapper.writerWithDefaultPrettyPrinter() Method
