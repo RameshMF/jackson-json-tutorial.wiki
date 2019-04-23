@@ -29,6 +29,8 @@ Or add the following dependency to pom.xml file, if you are using Maven.
 ```
 
 # Change Name of Field for Serialization
+
+## Checking Without using @JsonProperty Annotation
 Let's first create a simple Java class and test it without adding  @JsonProperty annotation.
 ```java
 package net.javaguides.jackson.annotations;
@@ -109,7 +111,7 @@ Output:
 
 ```
 Look at the output, if you don't use @JsonProperty annotation on class fields at all then property name will be same as a class field name in serialized JSON.
-
+## Using @JsonProperty Annotation
 Let's add a @JsonProperty annotation to User class fields to customize the output like:
 ```
 {
