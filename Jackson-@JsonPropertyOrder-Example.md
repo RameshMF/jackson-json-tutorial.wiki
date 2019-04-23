@@ -1,5 +1,24 @@
 Jackson library provides a @JsonPropertyOrder annotation to specify the order of properties on serialization.
 
+# Dependencies
+
+Let’s first add the following dependencies to the pom.xml:
+
+```xml
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.9.8</version>
+</dependency>
+```
+This dependency will also transitively add the following libraries to the classpath:
+
+* jackson-annotations-2.9.8.jar
+* jackson-core-2.9.8.jar
+* jackson-databind-2.9.8.jar
+
+Always use the latest versions on the Maven central repository for [Jackson databind.](https://search.maven.org/classic/#search%7Cgav%7C1%7Cg%3A%22com.fasterxml.jackson.core%22%20AND%20a%3A%22jackson-databind%22).
+
 # Jackson @JsonPropertyOrder Example
 Let’s set a custom order for the properties of a User entity:
 ## User.java
