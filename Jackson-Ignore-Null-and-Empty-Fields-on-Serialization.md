@@ -2,11 +2,30 @@ In this quick tutorial, I show you how to set up Jackson to ignore null fields w
 
 Jackson provides Include.NON_NULL to ignore fields with Null values and Include.NON_EMPTY to ignore fields with Empty values. By default, Jackson does not ignore Null and Empty fields while writing JSON. We can configure Include.NON_NULL and Include.NON_EMPTY at property level as well as at class level using @JsonInclude annotation.
 
+# Dependencies
+
+Let’s first add the following dependencies to the pom.xml:
+
+```xml
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.9.8</version>
+</dependency>
+```
+This dependency will also transitively add the following libraries to the classpath:
+
+* jackson-annotations-2.9.8.jar
+* jackson-core-2.9.8.jar
+* jackson-databind-2.9.8.jar
+
+Always use the latest versions on the Maven central repository for [Jackson databind.](https://search.maven.org/classic/#search%7Cgav%7C1%7Cg%3A%22com.fasterxml.jackson.core%22%20AND%20a%3A%22jackson-databind%22).
+
 # @JsonInclude(Include.NON_NULL) and @JsonInclude(Include.NON_EMPTY)
 * Include.NON_NULL: Indicates that only properties with not null values will be included in JSON. 
 * Include.NON_EMPTY: Indicates that only properties that are not empty will be included in JSON.
 
-Below code snippets show a quick reference.
+
 
 ## 1. Using Include.NON_NULL and Include.NON_EMPTY at the Property level 
 ```java
