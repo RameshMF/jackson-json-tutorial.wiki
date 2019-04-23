@@ -6,6 +6,25 @@ This is very useful when the Jackson defaults aren’t enough and we need to con
 2. Ignore Field at the Field Level
 3. Ignore all Fields by Type
 
+# Dependencies
+
+Let’s first add the following dependencies to the pom.xml:
+
+```xml
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.9.8</version>
+</dependency>
+```
+This dependency will also transitively add the following libraries to the classpath:
+
+* jackson-annotations-2.9.8.jar
+* jackson-core-2.9.8.jar
+* jackson-databind-2.9.8.jar
+
+Always use the latest versions on the Maven central repository for [Jackson databind.](https://search.maven.org/classic/#search%7Cgav%7C1%7Cg%3A%22com.fasterxml.jackson.core%22%20AND%20a%3A%22jackson-databind%22).
+
 Let's demonstrate how to ignore certain fields when serializing an object to JSON using Jackson with examples.
 
 # 1. Ignore Fields at the Class Level
