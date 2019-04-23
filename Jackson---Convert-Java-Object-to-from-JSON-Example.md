@@ -4,32 +4,24 @@ The ObjectMapper class provides the functionality for reading and writing JSON, 
 
 Before getting started, let's define the required Maven dependencies.
 
-# Maven or JAR dependencies
-Add the following jars to build path of your project, if you are using Eclipse.
-```
-jackson-databind-2.9.8.jar
-jackson-core-2.9.8.jar
-jackson-annotation-2.9.8.jar
-```
-Or add the following dependency to pom.xml file, if you are using Maven.
+# Dependencies
+
+Let’s first add the following dependencies to the pom.xml:
 
 ```xml
-<dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-core</artifactId>
-    <version>2.9.8</version>
-</dependency>
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-databind</artifactId>
     <version>2.9.8</version>
 </dependency>
-<dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-annotations</artifactId>
-    <version>2.9.8</version>
-</dependency>
 ```
+This dependency will also transitively add the following libraries to the classpath:
+
+* jackson-annotations-2.9.8.jar
+* jackson-core-2.9.8.jar
+* jackson-databind-2.9.8.jar
+
+Always use the latest versions on the Maven central repository for [Jackson databind.](https://search.maven.org/classic/#search%7Cgav%7C1%7Cg%3A%22com.fasterxml.jackson.core%22%20AND%20a%3A%22jackson-databind%22).
 
 # Converting Java Object to JSON Example
 Here is an example of creating JSON from Java object using the ObjectMapper’s writeValueXXX() methods.
