@@ -90,6 +90,7 @@ Output:
   "lastName" : "Fadatare"
 }
 ```
+## Order the Properties Alphabetically
 We can also use @JsonPropertyOrder(alphabetic=true) to order the properties alphabetically. 
 ```java
 @JsonPropertyOrder(alphabetic=true)
