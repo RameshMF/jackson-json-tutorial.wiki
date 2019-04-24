@@ -101,7 +101,7 @@ public class WriteJsonUsingJsonGenerator {
     }
 }
 ```
-Let's run above program will write Json content to "post.json" file. The looks like
+Let's run above program will write Json content to "post.json" file. The Json content looks like
 ## post.json file
 ```
 {
@@ -122,7 +122,7 @@ Let's run above program will write Json content to "post.json" file. The looks l
 }
 ```
 # Using JsonParser for Reading JSON Content
-In this example, we will read Json content from extenal file "post.json" (In previuos example, we have written Json content to this file).
+In this example, we will read Json content from external file "post.json" (In previuos example, we have written Json content to this file).
 Let's first create the JsonParser using JsonFactory.createJsonParser() method and use it's nextToken() methods to read each json string as token. Check each token and process accordingly. Here is a complete program to read Json content from external file:
 ```java
 package net.javaguides.jackson;
