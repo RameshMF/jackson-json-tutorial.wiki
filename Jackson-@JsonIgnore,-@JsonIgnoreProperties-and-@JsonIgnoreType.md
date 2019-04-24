@@ -1,10 +1,14 @@
-This tutorial will show how to ignore certain fields when serializing an object to JSON using Jackson 2.x.
+In this tutorial, I show you how to ignore certain fields when serializing an object to JSON using Jackson @JsonIgnore, @JsonIgnoreProperties and @JsonIgnoreType annotations with an example. These annotations are used to ignore logical properties in JSON serialization and deserialization.
+
+* @JsonIgnore is used to ignore the logical property used in serialization and deserialization. @JsonIgnore can be used at setter, getter or field.
+* @JsonIgnoreProperties ignores the specified logical properties in JSON serialization and deserialization. It is annotated at class level.
+* @JsonIgnoreType is annotated at the class level and it ignores the complete class.
 
 This is very useful when the Jackson defaults aren’t enough and we need to control exactly what gets serialized to JSON. There are several ways to ignore properties.
 
-1. Ignore Fields at the Class Level
-2. Ignore Field at the Field Level
-3. Ignore all Fields by Type
+1. Ignore Fields at the Class Level using @JsonIgnoreProperties 
+2. Ignore Field at the Field Level using @JsonIgnore
+3. Ignore all Fields by Type using @JsonIgnoreType
 
 # Dependencies
 
@@ -27,7 +31,7 @@ Always use the latest versions on the Maven central repository for [Jackson data
 
 Let's demonstrate how to ignore certain fields when serializing an object to JSON using Jackson with examples.
 
-# 1. Ignore Fields at the Class Level
+# 1. Ignore Fields at the Class Level using @JsonIgnoreProperties 
 We can ignore specific fields at the class level, using the @JsonIgnoreProperties annotation and specifying the fields by name:
 ```java
 package net.javaguides.jackson.ignore;
@@ -86,7 +90,7 @@ Output:
 {"lastName":"Stark"}
 ```
 Note that we have ignored two fields "id" and "firstName" of customerDTO and printed only "lastName".
-# 2. Ignore Field at the Field Level
+# 2. Ignore Field at the Field Level using @JsonIgnore
 We can also ignore a field directly via the @JsonIgnore annotation directly on the field:
 ```java
 package net.javaguides.jackson.ignore;
@@ -146,7 +150,7 @@ Output:
 ```
 Note that we have ignored two fields "id" and "firstName" of customerDTO using @JsonIgnore annotation and printed only "lastName".
 
-# 3. Ignore all Fields by Type
+# 3. Ignore all Fields by Type using @JsonIgnoreType
 We can also ignore all fields of a specified type, using the @JsonIgnoreType annotation. If we control the type, then we can annotate the class directly:
 ```java
 @JsonIgnoreType
